@@ -1,0 +1,96 @@
+const popup = document.getElementById("popup");
+const okBtn = document.getElementById("okBtn");
+const errorText = document.getElementById("errorText");
+const barFill = document.getElementById("bar-fill");
+const progress = document.getElementById("progress");
+const terminal = document.getElementById("terminal");
+const terminalText = document.getElementById("terminalText");
+const cameraWarn = document.getElementById("cameraWarn");
+const bsod = document.getElementById("bsod");
+const countdown = document.getElementById("countdown");
+const beep = document.getElementById("beep");
+
+let percent = 0;
+let full = false;
+
+/* Fake loader stuck */
+setInterval(() => {
+    if (percent < 99) {
+        percent++;
+        barFill.style.width = percent + "%";
+        progress.innerText = percent + "%";
+    }
+}, 120);
+
+/* Random errors */
+const errors = [
+    "Unauthorized system interaction.",
+    "Security kernel failure.",
+    "Session hijack detected.",
+    "Critical memory violation.",
+    "Firewall breach blocked."
+];
+
+/* Show popup */
+function showPopup() {
+    errorText.innerText = errors[Math.floor(Math.random() * errors.length)];
+    popup.style.display = "flex";
+    beep.play().catch(()=>{});
+}
+
+/* Fake hacking terminal */
+function startTerminal() {
+    terminal.style.display = "block";
+    let lines = [
+        "Initializing exploit...",
+        "Bypassing firewall...",
+        "Injecting payload...",
+        "Accessing user data...",
+        "Encrypting files..."
+    ];
+    let i = 0;
+    let interval = setInterval(() => {
+        terminalText.textContent += lines[i++] + "\n";
+        if (i === lines.length) {
+            clearInterval(interval);
+            setTimeout(showBSOD, 2000);
+        }
+    }, 700);
+}
+
+/* Fake BSOD + data wipe countdown */
+function showBSOD() {
+    terminal.style.display = "none";
+    bsod.style.display = "block";
+    let c = 10;
+    let timer = setInterval(() => {
+        countdown.innerText = c--;
+        if (c < 0) clearInterval(timer);
+    }, 700);
+}
+
+/* Fake camera warning */
+function cameraWarning() {
+    cameraWarn.style.display = "flex";
+}
+
+/* Fullscreen on click */
+document.addEventListener("click", () => {
+    if (!full) {
+        full = true;
+        document.documentElement.requestFullscreen().catch(()=>{});
+    }
+    showPopup();
+    setTimeout(cameraWarning, 1200);
+    setTimeout(startTerminal, 2500);
+});
+
+/* Popup never stays gone */
+okBtn.addEventListener("click", (e) => {
+    e.stopPropagation();
+    popup.style.display = "none";
+    setTimeout(showPopup, 1000);
+});
+
+/* Disable right click */
+document.addEventListener("contextmenu", e => e.preventDefault());

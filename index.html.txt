@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Secure Check</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- MAIN SCREEN -->
+<div class="container">
+    <h2>Secure Check</h2>
+    <p>Verifying secure connection…</p>
+
+    <div class="loader">
+        <div id="progress">0%</div>
+        <div class="bar">
+            <div id="bar-fill"></div>
+        </div>
+    </div>
+
+    <small>Please do not refresh or close this page</small>
+</div>
+
+<!-- ERROR POPUP -->
+<div id="popup" class="popup">
+    <div class="popup-box">
+        <h3>⚠ CRITICAL ERROR</h3>
+        <p id="errorText"></p>
+        <button id="okBtn">OK</button>
+    </div>
+</div>
+
+<!-- FAKE HACKING TERMINAL -->
+<div id="terminal" class="terminal">
+    <pre id="terminalText"></pre>
+</div>
+
+<!-- FAKE CAMERA WARNING -->
+<div id="cameraWarn" class="popup">
+    <div class="popup-box">
+        <h3>📷 Camera Access</h3>
+        <p>Camera permission detected and initialized.</p>
+        <button>OK</button>
+    </div>
+</div>
+
+<!-- FAKE WINDOWS BSOD -->
+<div id="bsod" class="bsod">
+    <h1>:(</h1>
+    <p>Your PC ran into a problem and needs to restart.</p>
+    <p><span id="countdown">10</span>% complete</p>
+    <small>Stop code: SYSTEM_PRANK_EXCEPTION</small>
+</div>
+
+<audio id="beep">
+    <source src="https://www.soundjay.com/button/sounds/beep-10.mp3">
+</audio>
+
+<script src="script.js"></script>
+</body>
+</html>
